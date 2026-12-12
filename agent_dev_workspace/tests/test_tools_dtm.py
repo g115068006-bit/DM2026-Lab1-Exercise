@@ -116,7 +116,7 @@ def test_dtm_heatmap_tool():
 
     assert session.pending_figure is not None
 
-    matrix = res_full.get("matrix") or res_full.get("dtm_slice") or res_full.get("heatmap_data")
+    matrix = res_full["matrix_slice"]
     assert matrix is not None
     matrix_arr = np.array(matrix)
 
@@ -135,7 +135,7 @@ def test_dtm_heatmap_tool():
 
     # 4. Test dtm_heatmap_tool with slicing (n_terms=2, n_documents=3)
     res_slice = dtm_heatmap_tool.invoke({"n_terms": 2, "n_documents": 3})
-    slice_matrix = res_slice.get("matrix") or res_slice.get("dtm_slice") or res_slice.get("heatmap_data")
+    slice_matrix = res_slice["matrix_slice"]
     slice_arr = np.array(slice_matrix)
 
     expected_slice = np.array([
